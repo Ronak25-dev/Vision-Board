@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Ronak Hirani — Solar System Vision Board</title>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --card: #141b34;
+        --ink: #eef1ff;
+        --mute: #9aa4cf;
+        --gold: #ffb86b;
+        --line: #26305a;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) {
+          --bg: #f4f6ff;
+          --card: #fff;
+          --ink: #141a33;
+          --mute: #5a6590;
+          --gold: #c96a0a;
+          --line: #dfe4fa;
+        }
+      }
+      :root[data-theme="light"] {
+        --bg: #f4f6ff;
+        --card: #fff;
+        --ink: #141a33;
+        --mute: #5a6590;
+        --gold: #c96a0a;
+        --line: #dfe4fa;
+      }
+      :root[data-theme="dark"] {
+        --bg: #0b1020;
+        --card: #141b34;
+        --ink: #eef1ff;
+        --mute: #9aa4cf;
+        --gold: #ffb86b;
+        --line: #26305a;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 22px 14px 44px;
+      }
+      header {
+        text-align: center;
+        padding: 10px 0 16px;
+      }
+      .eyebrow {
+        font:
+          600 11px system-ui,
+          sans-serif;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      h1 {
+        font-size: clamp(28px, 7vw, 48px);
+        margin: 8px 0 4px;
+        letter-spacing: -0.02em;
+      }
+      .sub {
+        color: var(--mute);
+        font-style: italic;
+        font-size: 15px;
+      }
+      .stage {
+        background: radial-gradient(circle at 50% 50%, #1a2350, #060912 75%);
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        padding: 6px;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .orb {
+        fill: none;
+        stroke: #7c9cff;
+        stroke-opacity: 0.28;
+        stroke-dasharray: 3 6;
+      }
+      .pl {
+        cursor: pointer;
+        outline: none;
+      }
+      .pl .ring {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2.5;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .pl.sel .ring,
+      .pl:focus-visible .ring {
+        opacity: 0.95;
+      }
+      .pl:hover circle.b {
+        filter: brightness(1.2);
+      }
+      .sun {
+        animation: pulse 4s ease-in-out infinite;
+        transform-origin: 360px 360px;
+      }
+      @keyframes pulse {
+        50% {
+          transform: scale(1.04);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sun {
+          animation: none;
+        }
+      }
+      .panel {
+        margin-top: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px 20px;
+        border-top: 4px solid var(--k, var(--gold));
+      }
+      .tag {
+        font:
+          700 11px system-ui,
+          sans-serif;
+        letter-spacing: 0.2em;
+        color: var(--k, var(--gold));
+        text-transform: uppercase;
+      }
+      .panel h2 {
+        margin: 6px 0;
+        font-size: 22px;
+      }
+      .panel p {
+        margin: 0;
+        color: var(--mute);
+        font-size: 15px;
+      }
+      .act {
+        margin-top: 10px;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+      }
+      .act b {
+        color: var(--k, var(--gold));
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+        justify-content: center;
+      }
+      .chips button {
+        font:
+          500 13px system-ui,
+          sans-serif;
+        padding: 8px 13px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .chips button.sel {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      footer {
+        text-align: center;
+        margin-top: 22px;
+        color: var(--mute);
+        font-size: 14px;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="eyebrow">Vision Board · Solar System</div>
+        <h1>Ronak Hirani</h1>
+        <div class="sub">
+          Six qualities in orbit around one goal. Tap a planet.
+        </div>
+      </header>
+      <div class="stage">
+        <svg
+          id="sys"
+          viewBox="0 0 720 720"
+          role="img"
+          aria-label="Solar system vision board"
+        ></svg>
+      </div>
+      <div class="panel" id="panel"></div>
+      <div class="chips" id="chips"></div>
+      <footer>Discipline is the gravity that keeps every orbit true.</footer>
+    </div>
+    <script>
+      var D = [
+        {
+          n: "The Best Engineer in the World",
+          tag: "The Sun · 5-Year Goal",
+          e: "☀️",
+          k: "#ffb86b",
+          d: "Where every orbit leads. While the world calls engineering too hard, become the proof it can be mastered, and make it look learnable for everyone after you.",
+          a: "Build one serious project per quarter and teach what you master.",
+        },
+        {
+          n: "Discipline",
+          tag: "Mercury · Closest to the sun",
+          e: "⚡",
+          c: "#b8b8b8",
+          r: 92,
+          g: 205,
+          s: 19,
+          d: "The fastest orbit. Your daily rhythm powers every other quality, and it is already your superpower.",
+          a: "A fixed daily study block, no exceptions.",
+        },
+        {
+          n: "Creativity",
+          tag: "Venus · Brightest light",
+          e: "🎨",
+          c: "#f0c27b",
+          r: 137,
+          g: 320,
+          s: 23,
+          d: "The nerd with a creative core. Engineering is imagination working under constraints.",
+          a: "Prototype something playful every week.",
+        },
+        {
+          n: "Stewardship",
+          tag: "Earth · The home planet",
+          e: "🌍",
+          c: "#4f8cff",
+          r: 182,
+          g: 65,
+          s: 25,
+          d: "Understand the planet you are building for. Environment and sustainability belong inside every great design.",
+          a: "Study one environmental system deeply each month.",
+        },
+        {
+          n: "Curiosity",
+          tag: "Mars · The explorer",
+          e: "🔭",
+          c: "#e0603a",
+          r: 227,
+          g: 150,
+          s: 22,
+          d: "Consume knowledge hungrily, from circuits to cosmology, then turn it into something real.",
+          a: "Learn it, then ship something with it. Keep a night-sky log.",
+        },
+        {
+          n: "Character",
+          tag: "Jupiter · The heaviest gravity",
+          e: "🧭",
+          c: "#d9a066",
+          r: 272,
+          g: 252,
+          s: 33,
+          d: "The largest planet carries the most weight: integrity, kindness and honesty make a better individual.",
+          a: "One act of service and one honest reflection, daily.",
+        },
+        {
+          n: "Presence",
+          tag: "Saturn · Rings that radiate",
+          e: "💫",
+          c: "#e8d08a",
+          r: 317,
+          g: 15,
+          s: 24,
+          ring: 1,
+          d: "A great personality is built: calm, curious, generous, funny and confident in any room.",
+          a: "Sleep, movement, reading and real conversations.",
+        },
+      ];
+      var C = 360,
+        h =
+          '<defs><radialGradient id="sg"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffb86b"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient></defs>';
+      for (var i = 0; i < 70; i++) {
+        h +=
+          '<circle cx="' +
+          ((Math.abs(Math.sin(i * 91.7)) * 720) | 0) +
+          '" cy="' +
+          ((Math.abs(Math.cos(i * 57.3)) * 720) | 0) +
+          '" r="' +
+          (i % 5 ? 0.8 : 1.5) +
+          '" fill="#fff" opacity="' +
+          (0.25 + (i % 4) * 0.18) +
+          '"/>';
+      }
+      D.forEach(function (p, i) {
+        if (i)
+          h +=
+            '<circle class="orb" cx="' +
+            C +
+            '" cy="' +
+            C +
+            '" r="' +
+            p.r +
+            '"/>';
+      });
+      D.forEach(function (p, i) {
+        var x = C,
+          y = C,
+          s = i ? p.s : 62;
+        if (i) {
+          var a = (p.g * Math.PI) / 180;
+          x = C + p.r * Math.cos(a);
+          y = C + p.r * Math.sin(a);
+        }
+        h +=
+          '<g class="pl' +
+          (i ? "" : " sun") +
+          '" data-i="' +
+          i +
+          '" tabindex="0" role="button" aria-label="' +
+          p.n +
+          '" transform="translate(' +
+          (i ? x + "," + y : "0,0") +
+          ')"' +
+          (i ? "" : ' style="transform-origin:360px 360px"') +
+          ">";
+        if (!i) {
+          h +=
+            '<circle cx="' +
+            C +
+            '" cy="' +
+            C +
+            '" r="105" fill="url(#sg)"/><circle class="b" cx="' +
+            C +
+            '" cy="' +
+            C +
+            '" r="62" fill="#ffb86b"/><circle class="ring" cx="' +
+            C +
+            '" cy="' +
+            C +
+            '" r="70"/><text x="' +
+            C +
+            '" y="' +
+            (C - 6) +
+            '" text-anchor="middle" font-size="30" font-weight="700" fill="#3a1a00" font-family="Georgia,serif">2031</text><text x="' +
+            C +
+            '" y="' +
+            (C + 20) +
+            '" text-anchor="middle" font-size="15" fill="#3a1a00" font-family="system-ui,sans-serif" letter-spacing="2">THE GOAL</text>';
+        } else {
+          if (p.ring)
+            h +=
+              '<ellipse rx="' +
+              s * 1.8 +
+              '" ry="' +
+              s * 0.5 +
+              '" fill="none" stroke="#e8d08a" stroke-width="4" opacity=".7" transform="rotate(-20)"/>';
+          h +=
+            '<circle class="b" r="' +
+            s +
+            '" fill="' +
+            p.c +
+            '"/><circle class="ring" r="' +
+            (s + 6) +
+            '"/><text text-anchor="middle" dominant-baseline="central" font-size="' +
+            s * 1.05 +
+            '">' +
+            p.e +
+            "</text>";
+        }
+        h += "</g>";
+      });
+      var svg = document.getElementById("sys");
+      svg.innerHTML = h;
+      var chips = document.getElementById("chips");
+      D.forEach(function (p, i) {
+        var b = document.createElement("button");
+        b.textContent = (i ? "" : "☀️ ") + (i ? p.n : "Goal");
+        b.dataset.i = i;
+        chips.appendChild(b);
+      });
+      function show(i) {
+        var p = D[i],
+          el = document.getElementById("panel");
+        el.style.setProperty("--k", p.k || p.c);
+        el.innerHTML =
+          '<div class="tag">' +
+          p.tag +
+          "</div><h2>" +
+          p.e +
+          " " +
+          p.n +
+          "</h2><p>" +
+          p.d +
+          '</p><div class="act"><b>Practice:</b> ' +
+          p.a +
+          "</div>";
+        document.querySelectorAll(".pl").forEach(function (g) {
+          g.classList.toggle("sel", +g.dataset.i === i);
+        });
+        document.querySelectorAll(".chips button").forEach(function (b) {
+          b.classList.toggle("sel", +b.dataset.i === i);
+        });
+      }
+      svg.addEventListener("click", function (e) {
+        var g = e.target.closest(".pl");
+        if (g) show(+g.dataset.i);
+      });
+      svg.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          var g = e.target.closest(".pl");
+          if (g) {
+            e.preventDefault();
+            show(+g.dataset.i);
+          }
+        }
+      });
+      chips.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (b) show(+b.dataset.i);
+      });
+      show(0);
+    </script>
+  </body>
+</html>
